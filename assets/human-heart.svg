@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600" role="img" aria-labelledby="title desc">
+<title id="title">Anatomical human heart</title><desc id="desc">A stylised medical illustration of a human heart with red and blue major blood vessels.</desc>
+<defs>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffaaa5"/><stop offset=".42" stop-color="#e64b5b"/><stop offset="1" stop-color="#721832"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9edff"/><stop offset=".5" stop-color="#258acb"/><stop offset="1" stop-color="#123c86"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc0aa"/><stop offset=".5" stop-color="#ed4650"/><stop offset="1" stop-color="#9d1638"/></linearGradient>
+<filter id="s"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="260" cy="530" rx="150" ry="25" fill="#001b43" opacity=".25" filter="url(#s)"/>
+<path d="M235 210 C205 145 207 82 231 38 C246 12 279 15 290 40 C302 66 286 91 278 111 C268 139 283 171 301 194" fill="none" stroke="url(#a)" stroke-width="39" stroke-linecap="round"/>
+<path d="M245 55 C223 26 187 28 179 59 C173 83 192 98 218 102 M281 55 C305 27 343 35 345 66 C347 88 326 102 300 108" fill="none" stroke="#d83a50" stroke-width="23" stroke-linecap="round"/>
+<path d="M318 180 C357 135 407 138 415 174 C421 202 396 219 362 221 M193 190 C154 150 112 159 107 194 C103 222 131 239 163 235" fill="none" stroke="url(#v)" stroke-width="35" stroke-linecap="round"/>
+<path d="M257 179 C218 145 163 157 137 199 C106 250 130 316 157 365 C185 418 227 478 259 526 C280 495 316 455 352 405 C394 347 425 287 405 230 C390 185 347 160 310 177 C288 186 274 201 257 221 C250 204 251 190 257 179Z" fill="#721832"/>
+<path d="M257 185 C222 154 169 166 145 207 C119 252 141 315 168 362 C194 408 231 467 260 510 C282 476 316 438 348 390 C385 336 411 283 393 234 C378 193 343 173 311 188 C288 199 272 218 257 238 C250 217 251 198 257 185Z" fill="url(#m)"/>
+<path d="M251 242 C221 226 181 235 166 270 C148 311 180 376 213 426 C230 451 246 475 260 497 C271 452 277 402 275 350 C274 302 270 263 251 242Z" fill="#ed7880" stroke="#8d1c39" stroke-width="5"/>
+<path d="M269 245 C298 218 353 218 374 258 C397 303 359 373 327 419 C304 452 280 481 260 510 C273 444 276 378 269 316 C266 284 263 261 269 245Z" fill="#c52d49" stroke="#861b39" stroke-width="5"/>
+<path d="M258 230 C264 271 263 315 262 353 C261 408 264 460 260 503" fill="none" stroke="#6d1735" stroke-width="9" stroke-linecap="round"/>
+<path d="M171 204 C185 181 220 178 243 196 C258 208 260 237 244 253 C221 275 183 257 168 239 C159 228 162 215 171 204Z" fill="#ef7880" stroke="#9d2342" stroke-width="5"/>
+<path d="M278 197 C302 175 342 182 356 207 C368 229 350 254 327 265 C300 278 270 254 267 231 C265 217 269 205 278 197Z" fill="#db5265" stroke="#96203d" stroke-width="5"/>
+<path d="M256 256 C235 273 223 293 222 322 C221 344 209 362 193 379 M224 317 C207 306 190 304 176 310 M264 267 C286 286 300 307 301 333 C302 355 317 373 334 388 M299 321 C318 308 337 304 353 309" fill="none" stroke="#ffe0d8" stroke-width="8" stroke-linecap="round"/>
+<path d="M229 48 C220 94 230 129 250 166 M128 201 C145 186 165 188 180 199 M376 174 C394 174 404 187 404 201" fill="none" stroke="#fff" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+</svg>
