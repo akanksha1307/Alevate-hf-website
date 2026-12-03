@@ -134,3 +134,93 @@ window.addEventListener("scroll", () => {
   backToTop?.classList.toggle("visible", window.scrollY > 500);
 });
 backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+
+// =================================
+// Alevate HF Chatbot Functionality
+// =================================
+
+const chatbotToggle = document.getElementById("chatbot-toggle");
+const chatbotClose = document.getElementById("chatbot-close");
+const chatbotWindow = document.getElementById("chatbot-window");
+const chatbotForm = document.getElementById("chatbot-form");
+const chatbotInput = document.getElementById("chatbot-input");
+const chatbotMessages = document.getElementById("chatbot-messages");
+const chatbotSend = document.getElementById("chatbot-send");
+
+// Open chatbot
+chatbotToggle?.addEventListener("click", () => {
+  chatbotWindow.hidden = false;
+  chatbotInput.focus();
+});
+
+// Close chatbot
+chatbotClose?.addEventListener("click", () => {
+  chatbotWindow.hidden = true;
+});
+
+// Display a message safely
+function addChatMessage(message, sender) {
+  const messageElement = document.createElement("div");
+
+  messageElement.classList.add(
+    "chatbot-message",
+    sender === "user" ? "user-message" : "bot-message"
+  );
+
+  messageElement.textContent = message;
+  chatbotMessages.appendChild(messageElement);
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+  return messageElement;
+}
+// Handle clickable suggested questions
+document.querySelectorAll(".chatbot-suggestion").forEach((button) => {
+  button.addEventListener("click", () => {
+    chatbotInput.value = button.textContent.trim();
+    chatbotForm.requestSubmit();
+  });
+});
+// Send message to backend
+chatbotForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = chatbotInput.value.trim();
+
+  if (!message) return;
+
+  addChatMessage(message, "user");
+
+  chatbotInput.value = "";
+  chatbotInput.disabled = true;
+  chatbotSend.disabled = true;
+
+  const loadingMessage = addChatMessage("Typing...", "bot");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ message }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to get a response.");
+    }
+
+    loadingMessage.textContent = data.reply;
+  } catch (error) {
+    console.error("Chatbot error:", error);
+    loadingMessage.textContent =
+      "Sorry, I couldn't connect right now. Please try again.";
+  } finally {
+    chatbotInput.disabled = false;
+    chatbotSend.disabled = false;
+    chatbotInput.focus();
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+  }
+});

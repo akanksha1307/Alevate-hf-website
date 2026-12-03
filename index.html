@@ -238,6 +238,79 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
-  <script src="script.js"></script>
+  
+
+  <!-- Alevate HF Chatbot -->
+<div class="chatbot-container">
+  <button
+    id="chatbot-toggle"
+    class="chatbot-toggle"
+    type="button"
+    aria-label="Open chat assistant"
+  >
+    <span>💬</span>
+  </button>
+
+  <section
+    id="chatbot-window"
+    class="chatbot-window"
+    aria-label="Alevate HF chat assistant"
+    hidden
+  >
+    <div class="chatbot-header">
+      <div>
+        <strong>Alevate HF Assistant</strong>
+        <small>How can we help you?</small>
+      </div>
+      <button id="chatbot-close" type="button" aria-label="Close chat">
+        ✕
+      </button>
+    </div>
+
+    <div id="chatbot-messages" class="chatbot-messages">
+  <div class="chatbot-message bot-message">
+    Hello! Welcome to Alevate HF. How can I help you today?
+  </div>
+
+  <div class="chatbot-suggestions">
+    <p>Suggested Questions</p>
+
+    <button type="button" class="chatbot-suggestion">
+      What is Alevate HF?
+    </button>
+
+    <button type="button" class="chatbot-suggestion">
+      Tell me about Alevate HF 2026.
+    </button>
+
+    <button type="button" class="chatbot-suggestion">
+      What academic programs are available?
+    </button>
+
+    <button type="button" class="chatbot-suggestion">
+      Where can I find educational videos?
+    </button>
+
+    <button type="button" class="chatbot-suggestion">
+      How can I contact the team?
+    </button>
+  </div>
+</div>
+
+    <form id="chatbot-form" class="chatbot-input-area">
+      <input
+        id="chatbot-input"
+        type="text"
+        placeholder="Type your message..."
+        maxlength="2000"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="chatbot-send">Send</button>
+    </form>
+  </section>
+</div>
+<!-- End Alevate HF Chatbot -->
+ <script src="script.js"></script>
 </body>
 </html>

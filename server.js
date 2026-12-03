@@ -5,7 +5,12 @@ const nodemailer = require("nodemailer");
 const rateLimit = require("express-rate-limit");
 const helmet = require("helmet");
 const path = require("path");
+const OpenAI = require("openai");
 
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const CONTACT_EMAIL = "alevatehf@gmail.com";
@@ -89,6 +94,79 @@ app.post("/api/contact", async (req, res) => {
 });
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
+
+app.post(
+  "/api/chat",
+  rateLimit({
+    windowMs: 60 * 1000,
+    max: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+  }),
+  async (req, res) => {
+    try {
+      const message = req.body?.message?.trim();
+
+      if (!message) {
+        return res.status(400).json({
+          error: "Please enter a message.",
+        });
+      }
+
+      if (message.length > 2000) {
+        return res.status(400).json({
+          error: "Message is too long. Please keep it under 2000 characters.",
+        });
+      }
+
+      const response = await openai.responses.create({
+        model: process.env.OPENAI_MODEL || "gpt-5.6-luna",
+          instructions: `
+          You are the official Alevate HF website assistant.
+
+Your role is to help website visitors understand Alevate HF.
+
+ABOUT ALEVATE HF:
+- Alevate HF is an academic initiative focused on Heart Failure.
+- Alevate HF 2026 is a scientific conference.
+- The website provides information about scientific meetings,
+  masterclasses, webinars, clinical workshops and educational videos.
+
+YOUR RESPONSIBILITIES:
+- Answer questions about Alevate HF.
+- Explain its academic activities and educational resources.
+- Guide visitors to the relevant sections of the website.
+- Help visitors find video archives and contact information.
+
+IMPORTANT RULES:
+- Be friendly, professional and concise.
+- Use simple language.
+- Never invent event dates, faculty names, fees, registration links
+  or academic program details.
+- If information is unavailable, politely say that it is not
+  currently available on the website.
+- Do not provide medical diagnosis or treatment advice.
+- Do not pretend to have access to private registration information.
+- Answer unrelated questions politely and guide visitors back
+  to Alevate HF.
+
+Always represent Alevate HF professionally.
+`,
+        input: message,
+        max_output_tokens: 350,
+      });
+
+      res.json({
+        reply: response.output_text || "Sorry, I couldn't generate a response.",
+      });
+    } catch (error) {
+  console.error("Chatbot API error:", error);
+  res.status(500).json({
+    error: error.message || "Something went wrong."
+  });
+}
+  }
+);
 
 app.listen(PORT, () => {
   console.log(`Alevate HF website running at http://localhost:${PORT}`);
